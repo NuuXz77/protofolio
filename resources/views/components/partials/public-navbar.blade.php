@@ -25,7 +25,7 @@
     $currentHost = request()->getHost();
     $currentScheme = request()->getScheme();
     $currentPath = trim(request()->path(), '/');
-    $supportedLocales = (array) config('app.supported_locales', ['id', 'en']);
+    $supportedLocales = (array) config('app.supported_locales', ['id']);
     $currentLocale = app()->getLocale();
     $pathSegments = $currentPath !== '' ? explode('/', $currentPath) : [];
 
@@ -133,8 +133,35 @@
                 @endif
             </a>
 
-            <div class="hidden items-center gap-2 lg:flex">
-                @foreach ($navItems as $item)
+            @php
+                // Define which hrefs should appear directly in the navbar
+                $mainHrefs = ['#home', '/', '/proyek', '/hasil-service', '/journal', '#contact'];
+
+                $mainItems = [];
+                $dropdownItems = [];
+
+                foreach ($navItems as $item) {
+                    $itemHref = trim((string) ($item['href'] ?? ''));
+                    // Normalize: strip the home URL prefix for comparison
+                    $normalizedHref = $itemHref;
+                    $homeUrl = rtrim(url('/'), '/');
+                    if (str_starts_with($normalizedHref, $homeUrl)) {
+                        $normalizedHref = str_replace($homeUrl, '', $normalizedHref);
+                        if ($normalizedHref === '') {
+                            $normalizedHref = '/';
+                        }
+                    }
+
+                    if (in_array($normalizedHref, $mainHrefs, true)) {
+                        $mainItems[] = $item;
+                    } else {
+                        $dropdownItems[] = $item;
+                    }
+                }
+            @endphp
+
+            <div class="hidden items-center gap-1 lg:flex">
+                @foreach ($mainItems as $item)
                     @php
                         $href = (string) ($item['href'] ?? '#');
                         $active = $isActive($href);
@@ -143,26 +170,31 @@
                         {{ $item['label'] ?? 'Link' }}
                     </a>
                 @endforeach
+
+                @if (count($dropdownItems) > 0)
+                    <div class="dropdown dropdown-hover dropdown-end">
+                        <label tabindex="0" class="btn btn-ghost btn-sm rounded-xl text-base-content/80 hover:bg-base-content/10 hover:text-base-content gap-1">
+                            Tentang Saya
+                            <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
+                        </label>
+                        <ul tabindex="0" class="dropdown-content menu z-50 mt-2 w-52 rounded-2xl border border-base-content/10 bg-base-100/95 p-2 shadow-2xl backdrop-blur-xl">
+                            @foreach ($dropdownItems as $ddItem)
+                                @php
+                                    $ddHref = (string) ($ddItem['href'] ?? '#');
+                                    $ddActive = $isActive($ddHref);
+                                @endphp
+                                <li>
+                                    <a href="{{ $ddHref }}" @if($shouldNavigate($ddHref)) wire:navigate @endif class="rounded-xl text-sm {{ $ddActive ? 'bg-info/15 text-info' : 'text-base-content/80 hover:bg-base-content/10 hover:text-base-content' }}">
+                                        {{ $ddItem['label'] ?? 'Link' }}
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
             </div>
 
             <div class="hidden items-center gap-2 lg:flex">
-                <div class="inline-flex items-center rounded-xl border border-white/10 bg-base-100/55 p-1">
-                    @foreach ($supportedLocales as $localeOption)
-                        @php
-                            $isActiveLocale = $currentLocale === $localeOption;
-                            $localeLabel = strtoupper($localeOption);
-                        @endphp
-                        <a
-                            href="{{ $localeUrl($localeOption) }}"
-                            class="btn btn-xs rounded-lg px-3 {{ $isActiveLocale ? 'btn-info text-base-content' : 'btn-ghost text-base-content/75' }}"
-                            @if($shouldNavigate($localeUrl($localeOption))) wire:navigate @endif
-                            aria-label="{{ __('common.language') }} {{ $localeLabel }}"
-                        >
-                            {{ $localeLabel }}
-                        </a>
-                    @endforeach
-                </div>
-
                 <label class="swap swap-rotate btn btn-circle btn-ghost" aria-label="Toggle color theme">
                     <input id="theme-toggle" type="checkbox" aria-label="Toggle color theme">
                     <i data-lucide="sun" class="swap-on h-5 w-5"></i>
@@ -190,30 +222,32 @@
                     </label>
                 </div>
 
-                <div class="mb-3 inline-flex items-center rounded-xl border border-white/10 bg-base-100/55 p-1">
-                    @foreach ($supportedLocales as $localeOption)
-                        @php
-                            $isActiveLocale = $currentLocale === $localeOption;
-                            $localeLabel = strtoupper($localeOption);
-                        @endphp
-                        <a
-                            href="{{ $localeUrl($localeOption) }}"
-                            class="btn btn-xs rounded-lg px-3 {{ $isActiveLocale ? 'btn-info text-base-content' : 'btn-ghost text-base-content/75' }}"
-                            @if($shouldNavigate($localeUrl($localeOption))) wire:navigate @endif
-                            aria-label="{{ __('common.language') }} {{ $localeLabel }}"
-                        >
-                            {{ $localeLabel }}
-                        </a>
-                    @endforeach
-                </div>
-
                 <div class="grid gap-2">
-                    @foreach ($navItems as $item)
+                    @foreach ($mainItems as $item)
                         @php($mobileHref = (string) ($item['href'] ?? '#'))
                         <a href="{{ $mobileHref }}" @if($shouldNavigate($mobileHref)) wire:navigate @endif class="mobile-nav-link btn btn-ghost justify-start rounded-xl text-base-content/80 hover:bg-base-content/10 hover:text-base-content">
                             {{ $item['label'] ?? 'Link' }}
                         </a>
                     @endforeach
+
+                    @if (count($dropdownItems) > 0)
+                        <div class="collapse collapse-arrow rounded-xl border border-white/5 bg-base-content/5">
+                            <input type="checkbox">
+                            <div class="collapse-title btn btn-ghost justify-start rounded-xl text-base-content/80 font-normal min-h-0 px-4 py-3">
+                                Tentang Saya
+                            </div>
+                            <div class="collapse-content px-2 pb-2">
+                                <div class="grid gap-1">
+                                    @foreach ($dropdownItems as $ddItem)
+                                        @php($ddMobileHref = (string) ($ddItem['href'] ?? '#'))
+                                        <a href="{{ $ddMobileHref }}" @if($shouldNavigate($ddMobileHref)) wire:navigate @endif class="mobile-nav-link btn btn-ghost btn-sm justify-start rounded-xl text-base-content/70 hover:bg-base-content/10 hover:text-base-content">
+                                            {{ $ddItem['label'] ?? 'Link' }}
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    @endif
 
                     @if ($showCta)
                         <a href="{{ $ctaLink }}" @if($shouldNavigate($ctaLink)) wire:navigate @endif class="mobile-nav-link btn btn-info mt-1 rounded-xl text-base-content">{{ $ctaText }}</a>

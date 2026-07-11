@@ -101,11 +101,17 @@ class HeroManager extends Component
 
     public function save(): void
     {
-        $this->headline = trim($this->headlineId) !== '' ? trim($this->headlineId) : trim($this->headlineEn);
-        $this->subheadline = trim($this->subheadlineId) !== '' ? trim($this->subheadlineId) : trim($this->subheadlineEn);
-        $this->primaryCtaText = trim($this->primaryCtaTextId) !== '' ? trim($this->primaryCtaTextId) : trim($this->primaryCtaTextEn);
-        $this->secondaryCtaText = trim($this->secondaryCtaTextId) !== '' ? trim($this->secondaryCtaTextId) : trim($this->secondaryCtaTextEn);
-        $this->rolesText = trim($this->rolesTextId) !== '' ? trim($this->rolesTextId) : trim($this->rolesTextEn);
+        $this->headlineEn = $this->headlineId;
+        $this->subheadlineEn = $this->subheadlineId;
+        $this->rolesTextEn = $this->rolesTextId;
+        $this->primaryCtaTextEn = $this->primaryCtaTextId;
+        $this->secondaryCtaTextEn = $this->secondaryCtaTextId;
+
+        $this->headline = trim($this->headlineId);
+        $this->subheadline = trim($this->subheadlineId);
+        $this->primaryCtaText = trim($this->primaryCtaTextId);
+        $this->secondaryCtaText = trim($this->secondaryCtaTextId);
+        $this->rolesText = trim($this->rolesTextId);
 
         $this->validate([
             'headlineId' => ['required', 'string', 'max:180'],

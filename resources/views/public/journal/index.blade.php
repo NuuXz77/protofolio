@@ -23,7 +23,7 @@
     $brandLogoImage = isset($brandLogoImage) ? trim((string) $brandLogoImage) : null;
     $brandLogoIcon = trim((string) ($brandLogoIcon ?? 'sparkles'));
     $navItems = is_array($navItems ?? null) ? $navItems : [];
-    $ctaText = (string) ($ctaText ?? __('navigation.hire_me'));
+    $ctaText = (string) ($ctaText ?? 'Hubungi Saya');
     $ctaLink = (string) ($ctaLink ?? route('home').'#contact');
 @endphp
 
@@ -96,16 +96,14 @@
                         $articleExcerpt = $localeText($article->excerpt_translations ?? $article->excerpt, $article->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($articleContent), 140));
                         $articleCategory = $localeText($article->category?->name_translations ?? $article->category?->name ?? __('article.general'), __('article.general'));
                     @endphp
-                    <article class="skill-category-card overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-xl backdrop-blur-lg transition duration-300 hover:-translate-y-1 hover:shadow-info/20">
+                    <a href="{{ route('journal.show', $article->slug) }}" wire:navigate class="skill-category-card group block overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-xl backdrop-blur-lg transition duration-300 hover:-translate-y-1 hover:shadow-info/20">
                         <span aria-hidden="true" class="skill-card-spotlight"></span>
-                        <a href="{{ route('journal.show', $article->slug) }}" wire:navigate class="block">
-                            <img
-                                loading="lazy"
-                                src="{{ $resolveAsset($article->thumbnail_path, 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80') }}"
-                                alt="{{ $articleTitle }}"
-                                class="h-44 w-full object-cover"
-                            >
-                        </a>
+                        <img
+                            loading="lazy"
+                            src="{{ $resolveAsset($article->thumbnail_path, 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80') }}"
+                            alt="{{ $articleTitle }}"
+                            class="h-44 w-full object-cover"
+                        >
 
                         <div class="p-5">
                             <div class="mb-3 flex items-center gap-2 text-xs text-base-content/60">
@@ -115,17 +113,17 @@
                                 <span>{{ $article->read_time ?? 1 }} {{ __('article.min_read') }}</span>
                             </div>
 
-                            <h2 class="line-clamp-2 text-xl font-semibold text-base-content">
-                                <a href="{{ route('journal.show', $article->slug) }}" wire:navigate class="hover:text-info">{{ $articleTitle }}</a>
+                            <h2 class="line-clamp-2 text-xl font-semibold text-base-content transition duration-200 group-hover:text-info">
+                                {{ $articleTitle }}
                             </h2>
 
                             <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-base-content/72">{{ $articleExcerpt }}</p>
 
                             <div class="mt-4">
-                                <a href="{{ route('journal.show', $article->slug) }}" wire:navigate class="btn btn-outline btn-sm rounded-xl">{{ __('article.read_article') }}</a>
+                                <span class="btn btn-outline btn-sm rounded-xl transition duration-200 group-hover:bg-info group-hover:border-info group-hover:text-info-content">{{ __('article.read_article') }}</span>
                             </div>
                         </div>
-                    </article>
+                    </a>
                 @empty
                     <article class="col-span-full rounded-2xl border border-dashed border-white/20 bg-base-100/40 p-10 text-center">
                         <p class="text-lg font-semibold text-base-content">{{ __('article.no_articles_found') }}</p>

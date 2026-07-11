@@ -76,23 +76,23 @@ class ContactManager extends Component
         $this->github = $contact['github'] ?? '';
 
         $this->sectionBadgeId = $sectionBadge['id'];
-        $this->sectionBadgeEn = $sectionBadge['en'];
+        $this->sectionBadgeEn = $this->sectionBadgeId;
         $this->sectionBadge = $this->sectionBadgeId;
 
         $this->sectionTitleId = $sectionTitle['id'];
-        $this->sectionTitleEn = $sectionTitle['en'];
+        $this->sectionTitleEn = $this->sectionTitleId;
         $this->sectionTitle = $this->sectionTitleId;
 
         $this->sectionDescriptionId = $sectionDescription['id'];
-        $this->sectionDescriptionEn = $sectionDescription['en'];
+        $this->sectionDescriptionEn = $this->sectionDescriptionId;
         $this->sectionDescription = $this->sectionDescriptionId;
 
         $this->formTitleId = $formTitle['id'];
-        $this->formTitleEn = $formTitle['en'];
+        $this->formTitleEn = $this->formTitleId;
         $this->formTitle = $this->formTitleId;
 
         $this->submitTextId = $submitText['id'];
-        $this->submitTextEn = $submitText['en'];
+        $this->submitTextEn = $this->submitTextId;
         $this->submitText = $this->submitTextId;
     }
 
@@ -108,11 +108,17 @@ class ContactManager extends Component
 
     public function saveContactInfo(): void
     {
-        $this->sectionBadge = trim($this->sectionBadgeId) !== '' ? trim($this->sectionBadgeId) : trim($this->sectionBadgeEn);
-        $this->sectionTitle = trim($this->sectionTitleId) !== '' ? trim($this->sectionTitleId) : trim($this->sectionTitleEn);
-        $this->sectionDescription = trim($this->sectionDescriptionId) !== '' ? trim($this->sectionDescriptionId) : trim($this->sectionDescriptionEn);
-        $this->formTitle = trim($this->formTitleId) !== '' ? trim($this->formTitleId) : trim($this->formTitleEn);
-        $this->submitText = trim($this->submitTextId) !== '' ? trim($this->submitTextId) : trim($this->submitTextEn);
+        $this->sectionBadgeEn = $this->sectionBadgeId;
+        $this->sectionTitleEn = $this->sectionTitleId;
+        $this->sectionDescriptionEn = $this->sectionDescriptionId;
+        $this->formTitleEn = $this->formTitleId;
+        $this->submitTextEn = $this->submitTextId;
+
+        $this->sectionBadge = trim($this->sectionBadgeId);
+        $this->sectionTitle = trim($this->sectionTitleId);
+        $this->sectionDescription = trim($this->sectionDescriptionId);
+        $this->formTitle = trim($this->formTitleId);
+        $this->submitText = trim($this->submitTextId);
 
         $this->validate([
             'email' => ['required', 'email', 'max:180'],

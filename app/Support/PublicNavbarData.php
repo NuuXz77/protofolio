@@ -45,7 +45,7 @@ class PublicNavbarData
     {
         $navbar = PortfolioContent::get('navbar', []);
         $brandConfig = self::brandConfig($navbar);
-        $supportedLocales = (array) config('app.supported_locales', ['id', 'en']);
+        $supportedLocales = (array) config('app.supported_locales', ['id']);
 
         $menuItems = MenuItem::query()
             ->where('is_visible', true)
@@ -70,21 +70,21 @@ class PublicNavbarData
 
             return trim(implode('/', $segments), '/');
         };
-        $journalLabel = strtolower(trim((string) __('navigation.journal')));
+        $journalLabel = 'jurnal';
         $journalPath = $normalizePath($journalUrl);
 
         $navItems = $menuItems->isNotEmpty()
             ? $menuItems->map(fn ($item) => [
                 'href' => (string) $item->href,
-                'label' => LocalizedContent::resolve($item->label, default: __('navigation.home')),
+                'label' => LocalizedContent::resolve($item->label, default: 'Beranda'),
             ])->all()
             : [
-                ['href' => '#home', 'label' => __('navigation.home')],
-                ['href' => '#about', 'label' => __('navigation.about')],
-                ['href' => '#skills', 'label' => __('navigation.skills')],
-                ['href' => '#projects', 'label' => __('navigation.projects')],
-                ['href' => '#experience', 'label' => __('navigation.experience')],
-                ['href' => '#contact', 'label' => __('navigation.contact')],
+                ['href' => '#home', 'label' => 'Beranda'],
+                ['href' => '#about', 'label' => 'Tentang'],
+                ['href' => '#skills', 'label' => 'Keahlian'],
+                ['href' => '#projects', 'label' => 'Proyek'],
+                ['href' => '#experience', 'label' => 'Pengalaman'],
+                ['href' => '#contact', 'label' => 'Kontak'],
             ];
 
         $navItems = collect($navItems)
@@ -130,7 +130,7 @@ class PublicNavbarData
 
         $navItems->push([
             'href' => $journalUrl,
-            'label' => __('navigation.journal'),
+            'label' => 'Jurnal',
         ]);
 
         $ctaLinkRaw = trim((string) ($navbar['cta_link'] ?? '#contact'));
@@ -142,7 +142,7 @@ class PublicNavbarData
         return [
             ...$brandConfig,
             'navItems' => $navItems->all(),
-            'ctaText' => LocalizedContent::resolve($navbar['cta_text'] ?? __('navigation.hire_me'), default: __('navigation.hire_me')),
+            'ctaText' => LocalizedContent::resolve($navbar['cta_text'] ?? 'Hubungi Saya', default: 'Hubungi Saya'),
             'ctaLink' => $ctaLinkRaw !== '' ? $ctaLinkRaw : $homeUrl,
         ];
     }

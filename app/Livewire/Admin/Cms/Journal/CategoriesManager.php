@@ -93,19 +93,21 @@ class CategoriesManager extends Component
         $this->categoryId = $category->id;
         $this->name = $nameTranslations['id'];
         $this->nameId = $nameTranslations['id'];
-        $this->nameEn = $nameTranslations['en'];
+        $this->nameEn = $this->nameId;
         $this->slug = $category->slug;
         $this->description = $descriptionTranslations['id'];
         $this->descriptionId = $descriptionTranslations['id'];
-        $this->descriptionEn = $descriptionTranslations['en'];
+        $this->descriptionEn = $this->descriptionId;
         $this->autoGenerateSlug = false;
         $this->showModal = true;
     }
 
     public function save(): void
     {
-        $this->name = trim($this->nameId) !== '' ? trim($this->nameId) : trim($this->nameEn);
-        $this->description = trim($this->descriptionId) !== '' ? trim($this->descriptionId) : trim($this->descriptionEn);
+        $this->nameEn = $this->nameId;
+        $this->descriptionEn = $this->descriptionId;
+        $this->name = trim($this->nameId);
+        $this->description = trim($this->descriptionId);
 
         $this->validate([
             'nameId' => ['required', 'string', 'max:120'],

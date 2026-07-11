@@ -42,20 +42,20 @@ class FooterManager extends Component
         $cta = \App\Support\LocalizedContent::split($footer['cta'] ?? '');
 
         $this->taglineId = $tagline['id'];
-        $this->taglineEn = $tagline['en'];
+        $this->taglineEn = $this->taglineId;
         $this->tagline = $this->taglineId;
         $this->copyrightId = $copyright['id'];
-        $this->copyrightEn = $copyright['en'];
+        $this->copyrightEn = $this->copyrightId;
         $this->copyright = $this->copyrightId;
         $this->ctaId = $cta['id'];
-        $this->ctaEn = $cta['en'];
+        $this->ctaEn = $this->ctaId;
         $this->cta = $this->ctaId;
 
         $this->socialsText = collect($footer['socials'] ?? [])
             ->map(function (array $item): ?string {
                 $labelMap = \App\Support\LocalizedContent::split($item['label'] ?? '');
                 $labelId = $labelMap['id'];
-                $labelEn = $labelMap['en'];
+                $labelEn = $labelId;
                 $link = trim((string) ($item['link'] ?? ''));
 
                 if ($labelId === '' || $labelEn === '' || $link === '') {
@@ -64,7 +64,7 @@ class FooterManager extends Component
 
                 $icon = $this->resolveSocialIcon($labelId.' '.$labelEn, $link, (string) ($item['icon'] ?? ''));
 
-                return $labelId.'|'.$labelEn.'|'.$link.'|'.$icon;
+                return $labelId.'|'.$link.'|'.$icon;
             })
             ->filter()
             ->implode(PHP_EOL);
@@ -72,9 +72,13 @@ class FooterManager extends Component
 
     public function save(): void
     {
-        $this->tagline = trim($this->taglineId) !== '' ? trim($this->taglineId) : trim($this->taglineEn);
-        $this->copyright = trim($this->copyrightId) !== '' ? trim($this->copyrightId) : trim($this->copyrightEn);
-        $this->cta = trim($this->ctaId) !== '' ? trim($this->ctaId) : trim($this->ctaEn);
+        $this->taglineEn = $this->taglineId;
+        $this->copyrightEn = $this->copyrightId;
+        $this->ctaEn = $this->ctaId;
+
+        $this->tagline = trim($this->taglineId);
+        $this->copyright = trim($this->copyrightId);
+        $this->cta = trim($this->ctaId);
 
         $this->validate([
             'taglineId' => ['required', 'string', 'max:200'],
@@ -90,13 +94,13 @@ class FooterManager extends Component
 
         if ($invalidLines !== []) {
             $lineInfo = implode(', ', $invalidLines);
-            $this->addError('socialsText', "Format social links tidak valid pada baris: {$lineInfo}. Gunakan LabelID|LabelEN|Link|Icon.");
+            $this->addError('socialsText', "Format social links tidak valid pada baris: {$lineInfo}. Gunakan Label|Link|Icon.");
 
             return;
         }
 
         if ($socials === []) {
-            $this->addError('socialsText', 'Isi minimal 1 social link dengan format LabelID|LabelEN|Link|Icon.');
+            $this->addError('socialsText', 'Isi minimal 1 social link dengan format Label|Link|Icon.');
 
             return;
         }
@@ -145,26 +149,24 @@ class FooterManager extends Component
 
             if (count($parts) >= 4) {
                 $labelId = (string) ($parts[0] ?? '');
-                $labelEn = (string) ($parts[1] ?? '');
                 $link = (string) ($parts[2] ?? '');
                 $icon = (string) ($parts[3] ?? '');
             } else {
                 $labelId = (string) ($parts[0] ?? '');
-                $labelEn = $labelId;
                 $link = (string) ($parts[1] ?? '');
                 $icon = (string) ($parts[2] ?? '');
             }
 
-            if ($labelId === '' || $labelEn === '' || $link === '') {
+            if ($labelId === '' || $link === '') {
                 $invalidLines[] = $lineNumber;
 
                 continue;
             }
 
             $socials[] = [
-                'label' => \App\Support\LocalizedContent::pack($labelId, $labelEn),
+                'label' => \App\Support\LocalizedContent::pack($labelId, $labelId),
                 'link' => $link,
-                'icon' => $this->resolveSocialIcon($labelId.' '.$labelEn, $link, $icon),
+                'icon' => $this->resolveSocialIcon($labelId, $link, $icon),
             ];
         }
 

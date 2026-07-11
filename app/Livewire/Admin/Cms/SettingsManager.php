@@ -119,62 +119,85 @@ class SettingsManager extends Component
         $keywords = LocalizedContent::split($seo['keywords'] ?? '');
 
         $this->siteTitleId = $title['id'];
-        $this->siteTitleEn = $title['en'];
+        $this->siteTitleEn = $this->siteTitleId;
         $this->siteTitle = $this->siteTitleId;
 
         $this->siteDescriptionId = $description['id'];
-        $this->siteDescriptionEn = $description['en'];
+        $this->siteDescriptionEn = $this->siteDescriptionId;
         $this->siteDescription = $this->siteDescriptionId;
 
         $this->siteKeywordsId = $keywords['id'];
-        $this->siteKeywordsEn = $keywords['en'];
+        $this->siteKeywordsEn = $this->siteKeywordsId;
         $this->siteKeywords = $this->siteKeywordsId;
 
         $this->aboutBadgeId = LocalizedContent::split($landing['about_badge'] ?? __('common.about_badge'))['id'];
-        $this->aboutBadgeEn = LocalizedContent::split($landing['about_badge'] ?? __('common.about_badge'))['en'];
+        $this->aboutBadgeEn = $this->aboutBadgeId;
         $this->skillsBadgeId = LocalizedContent::split($landing['skills_badge'] ?? __('common.skills_badge'))['id'];
-        $this->skillsBadgeEn = LocalizedContent::split($landing['skills_badge'] ?? __('common.skills_badge'))['en'];
+        $this->skillsBadgeEn = $this->skillsBadgeId;
         $this->skillsTitleId = LocalizedContent::split($landing['skills_title'] ?? __('common.skills_title'))['id'];
-        $this->skillsTitleEn = LocalizedContent::split($landing['skills_title'] ?? __('common.skills_title'))['en'];
+        $this->skillsTitleEn = $this->skillsTitleId;
         $this->projectsBadgeId = LocalizedContent::split($landing['projects_badge'] ?? __('common.projects_badge'))['id'];
-        $this->projectsBadgeEn = LocalizedContent::split($landing['projects_badge'] ?? __('common.projects_badge'))['en'];
+        $this->projectsBadgeEn = $this->projectsBadgeId;
         $this->projectsTitleId = LocalizedContent::split($landing['projects_title'] ?? __('common.projects_title'))['id'];
-        $this->projectsTitleEn = LocalizedContent::split($landing['projects_title'] ?? __('common.projects_title'))['en'];
+        $this->projectsTitleEn = $this->projectsTitleId;
         $this->featuredBadgeId = LocalizedContent::split($landing['featured_badge'] ?? __('common.featured_badge'))['id'];
-        $this->featuredBadgeEn = LocalizedContent::split($landing['featured_badge'] ?? __('common.featured_badge'))['en'];
+        $this->featuredBadgeEn = $this->featuredBadgeId;
         $this->featuredTitleId = LocalizedContent::split($landing['featured_title'] ?? __('common.featured_title'))['id'];
-        $this->featuredTitleEn = LocalizedContent::split($landing['featured_title'] ?? __('common.featured_title'))['en'];
+        $this->featuredTitleEn = $this->featuredTitleId;
         $this->journalBadgeId = LocalizedContent::split($landing['journal_badge'] ?? __('common.journal_badge'))['id'];
-        $this->journalBadgeEn = LocalizedContent::split($landing['journal_badge'] ?? __('common.journal_badge'))['en'];
+        $this->journalBadgeEn = $this->journalBadgeId;
         $this->journalTitleId = LocalizedContent::split($landing['journal_title'] ?? __('common.journal_title'))['id'];
-        $this->journalTitleEn = LocalizedContent::split($landing['journal_title'] ?? __('common.journal_title'))['en'];
+        $this->journalTitleEn = $this->journalTitleId;
         $this->journeyBadgeId = LocalizedContent::split($landing['journey_badge'] ?? __('common.journey_badge'))['id'];
-        $this->journeyBadgeEn = LocalizedContent::split($landing['journey_badge'] ?? __('common.journey_badge'))['en'];
+        $this->journeyBadgeEn = $this->journeyBadgeId;
         $this->journeyTitleId = LocalizedContent::split($landing['journey_title'] ?? __('common.journey_title'))['id'];
-        $this->journeyTitleEn = LocalizedContent::split($landing['journey_title'] ?? __('common.journey_title'))['en'];
+        $this->journeyTitleEn = $this->journeyTitleId;
         $this->educationBadgeId = LocalizedContent::split($landing['education_badge'] ?? __('common.education_badge'))['id'];
-        $this->educationBadgeEn = LocalizedContent::split($landing['education_badge'] ?? __('common.education_badge'))['en'];
+        $this->educationBadgeEn = $this->educationBadgeId;
         $this->educationTitleId = LocalizedContent::split($landing['education_title'] ?? __('common.education_title'))['id'];
-        $this->educationTitleEn = LocalizedContent::split($landing['education_title'] ?? __('common.education_title'))['en'];
+        $this->educationTitleEn = $this->educationTitleId;
         $this->experienceBadgeId = LocalizedContent::split($landing['experience_badge'] ?? __('common.experience_badge'))['id'];
-        $this->experienceBadgeEn = LocalizedContent::split($landing['experience_badge'] ?? __('common.experience_badge'))['en'];
+        $this->experienceBadgeEn = $this->experienceBadgeId;
         $this->experienceTitleId = LocalizedContent::split($landing['experience_title'] ?? __('common.experience_title'))['id'];
-        $this->experienceTitleEn = LocalizedContent::split($landing['experience_title'] ?? __('common.experience_title'))['en'];
+        $this->experienceTitleEn = $this->experienceTitleId;
         $this->servicesBadgeId = LocalizedContent::split($landing['services_badge'] ?? __('common.services_badge'))['id'];
-        $this->servicesBadgeEn = LocalizedContent::split($landing['services_badge'] ?? __('common.services_badge'))['en'];
+        $this->servicesBadgeEn = $this->servicesBadgeId;
         $this->servicesTitleId = LocalizedContent::split($landing['services_title'] ?? __('common.services_title'))['id'];
-        $this->servicesTitleEn = LocalizedContent::split($landing['services_title'] ?? __('common.services_title'))['en'];
+        $this->servicesTitleEn = $this->servicesTitleId;
         $this->testimonialsBadgeId = LocalizedContent::split($landing['testimonials_badge'] ?? __('common.testimonials_badge'))['id'];
-        $this->testimonialsBadgeEn = LocalizedContent::split($landing['testimonials_badge'] ?? __('common.testimonials_badge'))['en'];
+        $this->testimonialsBadgeEn = $this->testimonialsBadgeId;
         $this->testimonialsTitleId = LocalizedContent::split($landing['testimonials_title'] ?? __('common.testimonials_title'))['id'];
-        $this->testimonialsTitleEn = LocalizedContent::split($landing['testimonials_title'] ?? __('common.testimonials_title'))['en'];
+        $this->testimonialsTitleEn = $this->testimonialsTitleId;
     }
 
     public function save(): void
     {
-        $this->siteTitle = trim($this->siteTitleId) !== '' ? trim($this->siteTitleId) : trim($this->siteTitleEn);
-        $this->siteDescription = trim($this->siteDescriptionId) !== '' ? trim($this->siteDescriptionId) : trim($this->siteDescriptionEn);
-        $this->siteKeywords = trim($this->siteKeywordsId) !== '' ? trim($this->siteKeywordsId) : trim($this->siteKeywordsEn);
+        $this->siteTitleEn = $this->siteTitleId;
+        $this->siteDescriptionEn = $this->siteDescriptionId;
+        $this->siteKeywordsEn = $this->siteKeywordsId;
+        $this->aboutBadgeEn = $this->aboutBadgeId;
+        $this->skillsBadgeEn = $this->skillsBadgeId;
+        $this->skillsTitleEn = $this->skillsTitleId;
+        $this->projectsBadgeEn = $this->projectsBadgeId;
+        $this->projectsTitleEn = $this->projectsTitleId;
+        $this->featuredBadgeEn = $this->featuredBadgeId;
+        $this->featuredTitleEn = $this->featuredTitleId;
+        $this->journalBadgeEn = $this->journalBadgeId;
+        $this->journalTitleEn = $this->journalTitleId;
+        $this->journeyBadgeEn = $this->journeyBadgeId;
+        $this->journeyTitleEn = $this->journeyTitleId;
+        $this->educationBadgeEn = $this->educationBadgeId;
+        $this->educationTitleEn = $this->educationTitleId;
+        $this->experienceBadgeEn = $this->experienceBadgeId;
+        $this->experienceTitleEn = $this->experienceTitleId;
+        $this->servicesBadgeEn = $this->servicesBadgeId;
+        $this->servicesTitleEn = $this->servicesTitleId;
+        $this->testimonialsBadgeEn = $this->testimonialsBadgeId;
+        $this->testimonialsTitleEn = $this->testimonialsTitleId;
+
+        $this->siteTitle = trim($this->siteTitleId);
+        $this->siteDescription = trim($this->siteDescriptionId);
+        $this->siteKeywords = trim($this->siteKeywordsId);
 
         $this->validate([
             'siteTitleId' => ['required', 'string', 'max:160'],

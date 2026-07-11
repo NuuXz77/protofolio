@@ -65,7 +65,7 @@ class NavbarManager extends Component
         $ctaText = \App\Support\LocalizedContent::split($navbar['cta_text'] ?? 'Hire Me');
 
         $this->logoTextId = $logoText['id'];
-        $this->logoTextEn = $logoText['en'];
+        $this->logoTextEn = $this->logoTextId;
         $this->logoText = $this->logoTextId;
         $this->brandMode = in_array($rawBrandMode, ['text', 'logo', 'combo'], true)
             ? $rawBrandMode
@@ -76,15 +76,17 @@ class NavbarManager extends Component
         $this->brandLogoIcon = (string) ($navbar['brand_logo_icon'] ?? 'sparkles');
         $this->existingBrandLogoImage = $navbar['brand_logo_image'] ?? null;
         $this->ctaTextId = $ctaText['id'];
-        $this->ctaTextEn = $ctaText['en'];
+        $this->ctaTextEn = $this->ctaTextId;
         $this->ctaText = $this->ctaTextId;
         $this->ctaLink = $navbar['cta_link'] ?? '#contact';
     }
 
     public function saveNavbar(): void
     {
-        $this->logoText = trim($this->logoTextId) !== '' ? trim($this->logoTextId) : trim($this->logoTextEn);
-        $this->ctaText = trim($this->ctaTextId) !== '' ? trim($this->ctaTextId) : trim($this->ctaTextEn);
+        $this->logoTextEn = $this->logoTextId;
+        $this->ctaTextEn = $this->ctaTextId;
+        $this->logoText = trim($this->logoTextId);
+        $this->ctaText = trim($this->ctaTextId);
 
         $this->validate([
             'logoTextId' => ['nullable', 'string', 'max:80'],
@@ -167,7 +169,8 @@ class NavbarManager extends Component
 
     public function saveMenuItem(): void
     {
-        $this->label = trim($this->labelId) !== '' ? trim($this->labelId) : trim($this->labelEn);
+        $this->labelEn = $this->labelId;
+        $this->label = trim($this->labelId);
 
         $this->validate([
             'labelId' => ['required', 'string', 'max:60'],

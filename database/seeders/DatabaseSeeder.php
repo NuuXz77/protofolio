@@ -7,6 +7,7 @@ use App\Models\ArticleCategory;
 use App\Models\MenuItem;
 use App\Models\PortfolioCategory;
 use App\Models\Project;
+use App\Models\ServiceResult;
 use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Models\Skill;
@@ -38,8 +39,8 @@ class DatabaseSeeder extends Seeder
         SiteSetting::query()->updateOrCreate(
             ['key' => 'seo'],
             ['value' => [
-                'title' => 'Wisnu.dev | Fullstack Web Developer',
-                'description' => 'Portfolio and CMS powered website for fullstack engineering services.',
+                'title' => 'Wisnu.dev | Pengembang Web Fullstack',
+                'description' => 'Website portofolio dan CMS untuk layanan pengembangan web fullstack.',
             ]]
         );
 
@@ -47,7 +48,7 @@ class DatabaseSeeder extends Seeder
             ['key' => 'navbar'],
             ['value' => [
                 'logo_text' => 'Wisnu.dev',
-                'cta_text' => 'Hire Me',
+                'cta_text' => 'Hubungi Saya',
                 'cta_link' => '#contact',
             ]]
         );
@@ -55,12 +56,12 @@ class DatabaseSeeder extends Seeder
         SiteSetting::query()->updateOrCreate(
             ['key' => 'hero'],
             ['value' => [
-                'headline' => 'Fullstack Web Developer & Problem Solver',
-                'subheadline' => 'Building scalable web applications with modern technologies like Laravel, Next.js, and DevOps practices.',
-                'roles' => ['Web Developer', 'DevOps Engineer', 'IT Support'],
-                'primary_cta_text' => 'View Projects',
+                'headline' => 'Teknisi Service HP, Laptop, dan Komputer',
+                'subheadline' => 'Fokus utama saya adalah service perangkat, lalu pengembangan web sebagai keahlian pendukung.',
+                'roles' => ['Teknisi Service HP/Laptop/Komputer', 'Pengembang Web', 'Engineer DevOps', 'Dukungan IT'],
+                'primary_cta_text' => 'Lihat Proyek',
                 'primary_cta_link' => '#projects',
-                'secondary_cta_text' => 'Download CV',
+                'secondary_cta_text' => 'Unduh CV',
                 'secondary_cta_link' => '#',
                 'image' => 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80',
             ]]
@@ -70,12 +71,12 @@ class DatabaseSeeder extends Seeder
             ['key' => 'about'],
             ['value' => [
                 'image' => 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80',
-                'title' => 'From digital business to engineering impactful products',
-                'description' => '<p>My journey started in the digital product business, where I learned how to understand users and build value that lasts.</p><p>I have delivered multiple web applications, designed backend services, and handled deployment workflows.</p>',
+                'title' => 'Dari bisnis digital ke engineering produk yang berdampak',
+                'description' => '<p>Perjalanan saya dimulai dari bisnis produk digital, lalu berkembang ke pengembangan aplikasi web dan pengelolaan deployment produksi.</p><p>Saya telah mengerjakan beberapa aplikasi web, merancang layanan backend, dan menangani alur rilis ke server.</p>',
                 'stats' => [
-                    ['label' => 'Projects Deployed', 'value' => '7+'],
-                    ['label' => 'Experience', 'value' => '5 Years'],
-                    ['label' => 'Tech Mastery', 'value' => 'Multi Stack'],
+                    ['label' => 'Proyek Terdeliver', 'value' => '7+'],
+                    ['label' => 'Pengalaman', 'value' => '5 Tahun'],
+                    ['label' => 'Penguasaan Teknologi', 'value' => 'Multi Stack'],
                 ],
             ]]
         );
@@ -93,9 +94,9 @@ class DatabaseSeeder extends Seeder
         SiteSetting::query()->updateOrCreate(
             ['key' => 'footer'],
             ['value' => [
-                'tagline' => 'Open for freelance & collaboration',
-                'copyright' => 'Crafted with precision.',
-                'cta' => 'Open for freelance & collaboration',
+                'tagline' => 'Terbuka untuk freelance & kolaborasi',
+                'copyright' => 'Dibuat dengan presisi.',
+                'cta' => 'Terbuka untuk freelance & kolaborasi',
                 'socials' => [
                     ['label' => 'GitHub', 'link' => 'https://github.com'],
                     ['label' => 'LinkedIn', 'link' => 'https://www.linkedin.com'],
@@ -105,13 +106,14 @@ class DatabaseSeeder extends Seeder
         );
 
         foreach ([
-            ['label' => 'Home', 'href' => '#home', 'sort_order' => 1],
-            ['label' => 'About', 'href' => '#about', 'sort_order' => 2],
-            ['label' => 'Skills', 'href' => '#skills', 'sort_order' => 3],
-            ['label' => 'Projects', 'href' => '#projects', 'sort_order' => 4],
-            ['label' => 'Experience', 'href' => '#experience', 'sort_order' => 5],
-            ['label' => 'Journal', 'href' => '/journal', 'sort_order' => 6],
-            ['label' => 'Contact', 'href' => '#contact', 'sort_order' => 7],
+            ['label' => 'Beranda', 'href' => '#home', 'sort_order' => 1],
+            ['label' => 'Tentang', 'href' => '#about', 'sort_order' => 2],
+            ['label' => 'Keahlian', 'href' => '#skills', 'sort_order' => 3],
+            ['label' => 'Proyek', 'href' => '#projects', 'sort_order' => 4],
+            ['label' => 'Hasil Service', 'href' => '#service-results', 'sort_order' => 5],
+            ['label' => 'Pengalaman', 'href' => '#experience', 'sort_order' => 6],
+            ['label' => 'Jurnal', 'href' => '/journal', 'sort_order' => 7],
+            ['label' => 'Kontak', 'href' => '#contact', 'sort_order' => 8],
         ] as $menu) {
             MenuItem::query()->updateOrCreate(
                 ['label' => $menu['label']],
@@ -119,10 +121,44 @@ class DatabaseSeeder extends Seeder
             );
         }
 
+        foreach ([
+            [
+                'slug' => 'perbaikan-iphone-mati-total',
+                'title' => 'Perbaikan iPhone Mati Total',
+                'device_name' => 'iPhone XR',
+                'device_type' => 'HP',
+                'issue' => 'Perangkat tidak mau menyala dan tidak merespons saat di-charge.',
+                'solution' => 'Pemeriksaan jalur power, pembersihan konektor, dan penggantian komponen pendukung pada bagian power.',
+                'before_image_path' => 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80',
+                'after_image_path' => 'https://images.unsplash.com/photo-1512499617640-c2f999098c9d?auto=format&fit=crop&w=1200&q=80',
+                'completed_at' => now()->subDays(5),
+                'notes' => 'Unit kembali normal dan sudah dilakukan uji charge.',
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'service-laptop-overheat',
+                'title' => 'Service Laptop Overheat',
+                'device_name' => 'Asus VivoBook',
+                'device_type' => 'Laptop',
+                'issue' => 'Laptop cepat panas dan performa menurun saat dipakai kerja berat.',
+                'solution' => 'Pembersihan debu internal, penggantian thermal paste, dan pengecekan kipas pendingin.',
+                'before_image_path' => 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80',
+                'after_image_path' => 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80',
+                'completed_at' => now()->subDays(3),
+                'notes' => 'Suhu turun stabil setelah perawatan.',
+                'sort_order' => 2,
+            ],
+        ] as $serviceResult) {
+            ServiceResult::query()->updateOrCreate(
+                ['title' => $serviceResult['title']],
+                $serviceResult + ['is_visible' => true]
+            );
+        }
+
         $journalCategories = [
-            ['name' => 'Engineering', 'slug' => 'engineering', 'description' => 'Technical notes and architecture insights.'],
-            ['name' => 'DevOps', 'slug' => 'devops', 'description' => 'Deployment and infrastructure journey.'],
-            ['name' => 'Daily Log', 'slug' => 'daily-log', 'description' => 'Daily progress and working notes.'],
+            ['name' => 'Engineering', 'slug' => 'engineering', 'description' => 'Catatan teknis dan wawasan arsitektur.'],
+            ['name' => 'DevOps', 'slug' => 'devops', 'description' => 'Perjalanan deployment dan infrastruktur.'],
+            ['name' => 'Catatan Harian', 'slug' => 'daily-log', 'description' => 'Progress harian dan catatan kerja.'],
         ];
 
         foreach ($journalCategories as $categoryData) {
@@ -138,6 +174,7 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Laravel', 'category' => 'Backend', 'level' => 95, 'icon' => 'server-cog', 'sort_order' => 3],
             ['name' => 'MySQL', 'category' => 'Database', 'level' => 90, 'icon' => 'database', 'sort_order' => 4],
             ['name' => 'Docker', 'category' => 'DevOps', 'level' => 86, 'icon' => 'container', 'sort_order' => 5],
+            ['name' => 'Teknisi Service HP/Laptop/Komputer', 'category' => 'Teknisi', 'level' => 88, 'icon' => 'wrench', 'sort_order' => 6],
         ] as $skill) {
             Skill::query()->updateOrCreate(
                 ['name' => $skill['name']],
@@ -146,11 +183,11 @@ class DatabaseSeeder extends Seeder
         }
 
         $projectCategories = [
-            ['name' => 'HR & Attendance Systems', 'slug' => 'hr-attendance', 'description' => 'Attendance, employee management, and leave workflows.', 'sort_order' => 1],
-            ['name' => 'Education Management Systems', 'slug' => 'education-management', 'description' => 'School discipline and student information systems.', 'sort_order' => 2],
-            ['name' => 'Production & POS Systems', 'slug' => 'production-pos', 'description' => 'Production, inventory, and cashier operations.', 'sort_order' => 3],
-            ['name' => 'Company Profile Websites', 'slug' => 'company-profile', 'description' => 'Corporate websites and content management.', 'sort_order' => 4],
-            ['name' => 'Rental & Booking Platforms', 'slug' => 'rental-booking', 'description' => 'Rental transactions, booking, and payment workflows.', 'sort_order' => 5],
+            ['name' => 'Sistem HR & Absensi', 'slug' => 'hr-attendance', 'description' => 'Absensi, manajemen karyawan, dan alur cuti.', 'sort_order' => 1],
+            ['name' => 'Sistem Manajemen Pendidikan', 'slug' => 'education-management', 'description' => 'Sistem ketertiban siswa dan informasi akademik.', 'sort_order' => 2],
+            ['name' => 'Sistem Produksi & POS', 'slug' => 'production-pos', 'description' => 'Produksi, inventori, dan kasir.', 'sort_order' => 3],
+            ['name' => 'Website Company Profile', 'slug' => 'company-profile', 'description' => 'Website perusahaan dan manajemen konten.', 'sort_order' => 4],
+            ['name' => 'Platform Rental & Booking', 'slug' => 'rental-booking', 'description' => 'Transaksi sewa, booking, dan pembayaran.', 'sort_order' => 5],
         ];
 
         $projectCategoryMap = [];
@@ -173,7 +210,7 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Kusen (Kudu Absen)',
                 'category_slug' => 'hr-attendance',
-                'description' => 'Digital attendance platform with face recognition, location validation, leave request workflow, and structured employee management by department and position.',
+                'description' => 'Platform absensi digital dengan face recognition, validasi lokasi, alur pengajuan cuti, dan manajemen karyawan berdasarkan divisi serta jabatan.',
                 'tech_stack' => ['Laravel', 'Tailwind CSS', 'Livewire', 'DaisyUI', 'PHP 8.2'],
                 'demo_link' => '#',
                 'github_link' => '#',
@@ -184,7 +221,7 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Siska (Sistem Informasi Ketertiban Siswa)',
                 'category_slug' => 'education-management',
-                'description' => 'School discipline management system with multi-role access, violation logging via barcode/manual input, class scoring, and export-ready reports.',
+                'description' => 'Sistem manajemen ketertiban siswa dengan akses multi-role, pencatatan pelanggaran via barcode/manual, penilaian kelas, dan laporan siap ekspor.',
                 'tech_stack' => ['Laravel', 'Tailwind CSS', 'Livewire', 'DaisyUI', 'PHP 8.2'],
                 'demo_link' => '#',
                 'github_link' => '#',
@@ -195,7 +232,7 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Rosemary',
                 'category_slug' => 'production-pos',
-                'description' => 'Integrated platform for production planning, inventory movement, POS cashier transactions, purchases, and waste tracking with role-based controls.',
+                'description' => 'Platform terintegrasi untuk perencanaan produksi, pergerakan stok, transaksi kasir POS, pembelian, dan pencatatan waste dengan kontrol berbasis role.',
                 'tech_stack' => ['Laravel 12', 'Livewire 3', 'Tailwind CSS 4', 'DaisyUI 5', 'MySQL', 'ApexCharts', 'Spatie Permission'],
                 'demo_link' => '#',
                 'github_link' => '#',
@@ -206,7 +243,7 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Compro TMS',
                 'category_slug' => 'company-profile',
-                'description' => 'Dynamic company profile website with centralized CMS, chatbot support, vacancy publication, and admin analytics dashboard for content operations.',
+                'description' => 'Website company profile dinamis dengan CMS terpusat, dukungan chatbot, publikasi lowongan, dan dashboard analitik admin untuk operasional konten.',
                 'tech_stack' => ['Laravel 10', 'Tailwind CSS', 'Vite', 'AdminLTE 3', 'Chart.js', 'MySQL'],
                 'demo_link' => '#',
                 'github_link' => '#',
@@ -217,7 +254,7 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Sewa Motor (UJIKOM)',
                 'category_slug' => 'rental-booking',
-                'description' => 'Motorbike rental web app with booking flow, payment processing, return management, role-based dashboards, and revenue sharing reports.',
+                'description' => 'Aplikasi web sewa motor dengan alur booking, proses pembayaran, manajemen pengembalian, dashboard berbasis role, dan laporan bagi hasil.',
                 'tech_stack' => ['Laravel 12', 'Livewire 3', 'Volt', 'Tailwind CSS 4', 'DaisyUI 5', 'Mary UI', 'MySQL'],
                 'demo_link' => '#',
                 'github_link' => '#',
@@ -303,10 +340,10 @@ class DatabaseSeeder extends Seeder
         }
 
         foreach ([
-            ['title' => 'Web Development', 'description' => 'Custom, scalable web apps from concept to deployment.', 'icon' => 'code-xml', 'sort_order' => 1],
-            ['title' => 'API Development', 'description' => 'Secure API architecture for integrations and dashboards.', 'icon' => 'waypoints', 'sort_order' => 2],
-            ['title' => 'Deployment & DevOps', 'description' => 'Automation-ready deployment and infra optimization.', 'icon' => 'rocket', 'sort_order' => 3],
-            ['title' => 'IT Support', 'description' => 'Reliable troubleshooting and operational support.', 'icon' => 'shield-check', 'sort_order' => 4],
+            ['title' => 'Pengembangan Web', 'description' => 'Aplikasi web custom yang scalable dari konsep sampai deployment.', 'icon' => 'code-xml', 'sort_order' => 1],
+            ['title' => 'Pengembangan API', 'description' => 'Arsitektur API yang aman untuk integrasi dan dashboard.', 'icon' => 'waypoints', 'sort_order' => 2],
+            ['title' => 'Deployment & DevOps', 'description' => 'Deployment yang siap otomatis dan optimasi infrastruktur.', 'icon' => 'rocket', 'sort_order' => 3],
+            ['title' => 'Dukungan IT', 'description' => 'Troubleshooting dan dukungan operasional yang andal.', 'icon' => 'shield-check', 'sort_order' => 4],
         ] as $service) {
             Service::query()->updateOrCreate(
                 ['title' => $service['title']],
@@ -315,9 +352,9 @@ class DatabaseSeeder extends Seeder
         }
 
         foreach ([
-            ['year' => '2024 - Now', 'role' => 'Web Developer (Projects)', 'company' => 'Freelance', 'description' => 'Building production-grade web applications with Laravel and modern frontend stacks.', 'sort_order' => 1],
-            ['year' => '2022 - Now', 'role' => 'DevOps & Deployment', 'company' => 'Freelance', 'description' => 'Managing CI/CD pipelines, server provisioning, and production deployments.', 'sort_order' => 2],
-            ['year' => '2019 - Now', 'role' => 'Digital Product Seller', 'company' => 'Independent', 'description' => 'Running digital product business with data-driven product improvements.', 'sort_order' => 3],
+            ['year' => '2024 - Sekarang', 'role' => 'Pengembang Web (Proyek)', 'company' => 'Freelance', 'description' => 'Membangun aplikasi web production-grade dengan Laravel dan stack frontend modern.', 'sort_order' => 1],
+            ['year' => '2022 - Sekarang', 'role' => 'DevOps & Deployment', 'company' => 'Freelance', 'description' => 'Mengelola pipeline CI/CD, provisioning server, dan deployment produksi.', 'sort_order' => 2],
+            ['year' => '2019 - Sekarang', 'role' => 'Penjual Produk Digital', 'company' => 'Mandiri', 'description' => 'Menjalankan bisnis produk digital dengan perbaikan produk berbasis data.', 'sort_order' => 3],
         ] as $experience) {
             Experience::query()->updateOrCreate(
                 ['role' => $experience['role']],
@@ -326,8 +363,8 @@ class DatabaseSeeder extends Seeder
         }
 
         foreach ([
-            ['name' => 'Arif Nugraha', 'role' => 'Startup Founder', 'message' => 'Architecture is clean and delivery was excellent.', 'sort_order' => 1],
-            ['name' => 'Dina Prameswari', 'role' => 'Operations Manager', 'message' => 'Our deployment process became structured and stable.', 'sort_order' => 2],
+            ['name' => 'Arif Nugraha', 'role' => 'Founder Startup', 'message' => 'Arsitekturnya rapi dan pengerjaannya sangat baik.', 'sort_order' => 1],
+            ['name' => 'Dina Prameswari', 'role' => 'Manajer Operasional', 'message' => 'Proses deployment kami jadi lebih terstruktur dan stabil.', 'sort_order' => 2],
         ] as $testimonial) {
             Testimonial::query()->updateOrCreate(
                 ['name' => $testimonial['name']],

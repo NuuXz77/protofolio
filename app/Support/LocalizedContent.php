@@ -37,6 +37,25 @@ class LocalizedContent
 
         $stringValue = trim((string) $value);
 
+        if ($stringValue !== '') {
+            $legacyNavigationMap = [
+                'navigation.home' => 'Beranda',
+                'navigation.about' => 'Tentang',
+                'navigation.education' => 'Pendidikan',
+                'navigation.skills' => 'Keahlian',
+                'navigation.projects' => 'Proyek',
+                'navigation.experience' => 'Pengalaman',
+                'navigation.services' => 'Layanan',
+                'navigation.journal' => 'Jurnal',
+                'navigation.contact' => 'Kontak',
+                'navigation.hire_me' => 'Hubungi Saya',
+            ];
+
+            if (array_key_exists($stringValue, $legacyNavigationMap)) {
+                return $legacyNavigationMap[$stringValue];
+            }
+        }
+
         return $stringValue !== '' ? $stringValue : $default;
     }
 

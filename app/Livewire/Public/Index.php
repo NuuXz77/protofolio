@@ -8,6 +8,7 @@ use App\Models\Experience;
 use App\Models\MenuItem;
 use App\Models\Project;
 use App\Models\Service;
+use App\Models\ServiceResult;
 use App\Models\Skill;
 use App\Models\Testimonial;
 use App\Support\LocalizedContent;
@@ -54,6 +55,8 @@ class Index extends Component
             ->orderBy('id')
             ->get();
 
+        $projectPreview = $projects->take(3)->values();
+
         $featuredProjects = Project::query()
             ->with('portfolioCategory:id,name,slug')
             ->where('is_visible', true)
@@ -74,6 +77,14 @@ class Index extends Component
             $featuredProjects = $projects->take(3)->values();
         }
 
+        $serviceResults = ServiceResult::query()
+            ->where('is_visible', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $serviceResultsPreview = $serviceResults->take(3)->values();
+
         $projectCategoryFilters = $projects
             ->map(function (Project $project): array {
                 $value = trim((string) ($project->portfolioCategory?->slug ?? $project->category));
@@ -93,17 +104,20 @@ class Index extends Component
             'navbar' => PortfolioContent::get('navbar', []),
             'hero' => PortfolioContent::get('hero', []),
             'about' => PortfolioContent::get('about', []),
+            'landingSections' => PortfolioContent::get('landing_sections', []),
             'contactInfo' => PortfolioContent::get('contact_info', []),
             'footer' => PortfolioContent::get('footer', []),
             'menuItems' => $menuItems,
             'skillsByCategory' => $skills->groupBy(fn (Skill $skill): string => trim((string) ($skill->portfolioCategory?->name ?? $skill->category)) ?: 'Other'),
             'projects' => $projects,
             'projectCategoryFilters' => $projectCategoryFilters,
+            'projectPreview' => $projectPreview,
             'featuredProjects' => $featuredProjects,
             'latestArticles' => $latestArticles,
             'educations' => Education::query()->where('is_active', true)->orderByDesc('start_year')->orderByDesc('id')->get(),
             'experiences' => Experience::query()->where('is_visible', true)->orderBy('sort_order')->orderBy('id')->get(),
             'services' => Service::query()->where('is_visible', true)->orderBy('sort_order')->orderBy('id')->get(),
+            'serviceResultsPreview' => $serviceResultsPreview,
             'testimonials' => Testimonial::query()->where('is_visible', true)->orderBy('sort_order')->orderBy('id')->get(),
         ])->title($resolvedTitle);
     }

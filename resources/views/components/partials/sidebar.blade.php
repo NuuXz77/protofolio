@@ -10,6 +10,7 @@
         ['route' => 'admin.educations', 'active' => ['admin.educations'], 'label' => 'Education Management', 'icon' => 'graduation-cap'],
         ['route' => 'admin.experiences', 'active' => ['admin.experiences'], 'label' => 'Experience Management', 'icon' => 'clock'],
         ['route' => 'admin.services', 'active' => ['admin.services'], 'label' => 'Services Management', 'icon' => 'briefcase'],
+        ['route' => 'admin.service-results', 'active' => ['admin.service-results'], 'label' => 'Hasil Service', 'icon' => 'camera'],
         ['route' => 'admin.testimonials', 'active' => ['admin.testimonials'], 'label' => 'Testimonials', 'icon' => 'message-square'],
         ['route' => 'admin.contact', 'active' => ['admin.contact'], 'label' => 'Contact Info', 'icon' => 'mail'],
         ['route' => 'admin.footer', 'active' => ['admin.footer'], 'label' => 'Footer Management', 'icon' => 'layout'],

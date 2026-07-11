@@ -100,14 +100,14 @@ class ArticleEditor extends Component
 
         $this->articleId = $article->id;
         $this->titleId = $titleTranslations['id'];
-        $this->titleEn = $titleTranslations['en'];
+        $this->titleEn = $this->titleId;
         $this->title = $this->titleId;
         $this->slug = $article->slug;
         $this->excerptId = $excerptTranslations['id'];
-        $this->excerptEn = $excerptTranslations['en'];
+        $this->excerptEn = $this->excerptId;
         $this->excerpt = $this->excerptId;
         $this->contentId = $contentTranslations['id'];
-        $this->contentEn = $contentTranslations['en'];
+        $this->contentEn = $this->contentId;
         $this->content = $this->contentId;
         $this->tagsInput = collect($article->tags ?? [])->join(', ');
         $this->categoryId = $article->category_id;
@@ -118,10 +118,10 @@ class ArticleEditor extends Component
         $this->existingThumbnail = $article->thumbnail_path;
         $this->accessToken = $article->access_token;
         $this->seoTitleId = $seoTitleTranslations['id'];
-        $this->seoTitleEn = $seoTitleTranslations['en'];
+        $this->seoTitleEn = $this->seoTitleId;
         $this->seoTitle = $this->seoTitleId;
         $this->seoDescriptionId = $seoDescriptionTranslations['id'];
-        $this->seoDescriptionEn = $seoDescriptionTranslations['en'];
+        $this->seoDescriptionEn = $this->seoDescriptionId;
         $this->seoDescription = $this->seoDescriptionId;
         $this->autoGenerateSlug = false;
     }
@@ -156,6 +156,12 @@ class ArticleEditor extends Component
 
     public function save(): void
     {
+        $this->titleEn = $this->titleId;
+        $this->excerptEn = $this->excerptId;
+        $this->contentEn = $this->contentId;
+        $this->seoTitleEn = $this->seoTitleId;
+        $this->seoDescriptionEn = $this->seoDescriptionId;
+
         $this->validate($this->rules(), [], [
             'titleId' => 'title (ID)',
             'titleEn' => 'title (EN)',

@@ -15,14 +15,14 @@ class PortfolioCmsI18nSeeder extends Seeder
             ['key' => 'seo'],
             [
                 'value' => [
-                    'title' => LocalizedContent::pack('Wisnu.dev | Fullstack Web Developer', 'Wisnu.dev | Fullstack Web Developer'),
+                    'title' => LocalizedContent::pack('Wisnu.dev | Pengembang Web Fullstack', 'Wisnu.dev | Pengembang Web Fullstack'),
                     'description' => LocalizedContent::pack(
-                        'Portofolio dan website CMS untuk layanan engineering fullstack.',
-                        'Portfolio and CMS-powered website for fullstack engineering services.'
+                        'Portofolio dan website CMS untuk layanan pengembangan web fullstack.',
+                        'Portofolio dan website CMS untuk layanan pengembangan web fullstack.'
                     ),
                     'keywords' => LocalizedContent::pack(
-                        'fullstack developer, laravel developer, devops engineer, portfolio',
-                        'fullstack developer, laravel developer, devops engineer, portfolio'
+                        'pengembang web fullstack, pengembang laravel, engineer devops, portofolio',
+                        'pengembang web fullstack, pengembang laravel, engineer devops, portofolio'
                     ),
                 ],
                 'type' => 'json',
@@ -38,7 +38,7 @@ class PortfolioCmsI18nSeeder extends Seeder
                     'brand_logo_type' => 'image',
                     'brand_logo_icon' => 'sparkles',
                     'brand_logo_image' => null,
-                    'cta_text' => LocalizedContent::pack('Hubungi Saya', 'Hire Me'),
+                    'cta_text' => LocalizedContent::pack('Hubungi Saya', 'Hubungi Saya'),
                     'cta_link' => '#contact',
                 ],
                 'type' => 'json',
@@ -50,20 +50,20 @@ class PortfolioCmsI18nSeeder extends Seeder
             [
                 'value' => [
                     'headline' => LocalizedContent::pack(
-                        'Fullstack Web Developer & Problem Solver',
-                        'Fullstack Web Developer & Problem Solver'
+                        'Teknisi Service HP, Laptop, dan Komputer',
+                        'Teknisi Service HP, Laptop, dan Komputer'
                     ),
                     'subheadline' => LocalizedContent::pack(
-                        'Membangun aplikasi web scalable dengan teknologi modern.',
-                        'Building scalable web applications with modern technologies.'
+                        'Fokus utama saya adalah service perangkat, lalu pengembangan web sebagai keahlian pendukung.',
+                        'Fokus utama saya adalah service perangkat, lalu pengembangan web sebagai keahlian pendukung.'
                     ),
                     'roles' => [
-                        'id' => ['Web Developer', 'DevOps Engineer', 'IT Support'],
-                        'en' => ['Web Developer', 'DevOps Engineer', 'IT Support'],
+                        'id' => ['Teknisi Service HP/Laptop/Komputer', 'Pengembang Web', 'Engineer DevOps', 'Dukungan IT'],
+                        'en' => ['Teknisi Service HP/Laptop/Komputer', 'Pengembang Web', 'Engineer DevOps', 'Dukungan IT'],
                     ],
-                    'primary_cta_text' => LocalizedContent::pack('Lihat Proyek', 'View Projects'),
+                    'primary_cta_text' => LocalizedContent::pack('Lihat Proyek', 'Lihat Proyek'),
                     'primary_cta_link' => '#projects',
-                    'secondary_cta_text' => LocalizedContent::pack('Unduh CV', 'Download CV'),
+                    'secondary_cta_text' => LocalizedContent::pack('Unduh CV', 'Unduh CV'),
                     'secondary_cta_link' => '#',
                     'image' => 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80',
                     'secondary_cta_file' => null,
@@ -79,23 +79,23 @@ class PortfolioCmsI18nSeeder extends Seeder
                     'profile_image' => 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80',
                     'image' => 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80',
                     'title' => LocalizedContent::pack(
-                        'Dari digital business ke engineering produk yang berdampak',
-                        'From digital business to engineering impactful products'
+                        'Dari bisnis digital ke engineering produk yang berdampak',
+                        'Dari bisnis digital ke engineering produk yang berdampak'
                     ),
                     'description' => LocalizedContent::pack(
-                        '<p>Perjalanan saya berawal dari bisnis produk digital, lalu berkembang ke pengembangan web aplikasi dan deployment production.</p>',
-                        '<p>My journey started in digital product business, then grew into web application engineering and production deployment.</p>'
+                        '<p>Perjalanan saya berawal dari bisnis produk digital, lalu berkembang ke pengembangan web aplikasi dan deployment produksi.</p>',
+                        '<p>Perjalanan saya berawal dari bisnis produk digital, lalu berkembang ke pengembangan web aplikasi dan deployment produksi.</p>'
                     ),
                     'stats' => [
                         'id' => [
-                            ['label' => 'Proyek Deploy', 'value' => '7+'],
+                            ['label' => 'Proyek Terdeliver', 'value' => '7+'],
                             ['label' => 'Pengalaman', 'value' => '5 Tahun'],
-                            ['label' => 'Tech Mastery', 'value' => 'Multi Stack'],
+                            ['label' => 'Penguasaan Teknologi', 'value' => 'Multi Stack'],
                         ],
                         'en' => [
-                            ['label' => 'Projects Deployed', 'value' => '7+'],
-                            ['label' => 'Experience', 'value' => '5 Years'],
-                            ['label' => 'Tech Mastery', 'value' => 'Multi Stack'],
+                            ['label' => 'Proyek Terdeliver', 'value' => '7+'],
+                            ['label' => 'Pengalaman', 'value' => '5 Tahun'],
+                            ['label' => 'Penguasaan Teknologi', 'value' => 'Multi Stack'],
                         ],
                     ],
                 ],
@@ -111,17 +111,17 @@ class PortfolioCmsI18nSeeder extends Seeder
                     'whatsapp' => '+62 812-3456-7890',
                     'linkedin' => 'https://www.linkedin.com',
                     'github' => 'https://github.com',
-                    'contact_badge' => LocalizedContent::pack('Kontak', 'Contact'),
+                    'contact_badge' => LocalizedContent::pack('Kontak', 'Kontak'),
                     'contact_title' => LocalizedContent::pack(
                         'Mari bangun sesuatu yang bermakna',
-                        "Let's build something meaningful"
+                        'Mari bangun sesuatu yang bermakna'
                     ),
                     'contact_description' => LocalizedContent::pack(
                         'Terbuka untuk freelance dan kolaborasi jangka panjang. Hubungi kapan saja.',
-                        'Open for freelance and long-term collaboration. Reach out anytime.'
+                        'Terbuka untuk freelance dan kolaborasi jangka panjang. Hubungi kapan saja.'
                     ),
-                    'form_title' => LocalizedContent::pack('Kirim Pesan', 'Send a message'),
-                    'submit_text' => LocalizedContent::pack('Kirim Pesan', 'Send Message'),
+                    'form_title' => LocalizedContent::pack('Kirim Pesan', 'Kirim Pesan'),
+                    'submit_text' => LocalizedContent::pack('Kirim Pesan', 'Kirim Pesan'),
                 ],
                 'type' => 'json',
             ]
@@ -132,8 +132,8 @@ class PortfolioCmsI18nSeeder extends Seeder
             [
                 'value' => [
                     'tagline' => LocalizedContent::pack('Terbuka untuk freelance & kolaborasi', 'Open for freelance & collaboration'),
-                    'copyright' => LocalizedContent::pack('Dirancang dengan presisi.', 'Crafted with precision.'),
-                    'cta' => LocalizedContent::pack('Siap bantu proyek digital Anda', 'Ready to support your digital project'),
+                    'copyright' => LocalizedContent::pack('Dirancang dengan presisi.', 'Dirancang dengan presisi.'),
+                    'cta' => LocalizedContent::pack('Siap bantu proyek digital Anda', 'Siap bantu proyek digital Anda'),
                     'socials' => [
                         [
                             'label' => LocalizedContent::pack('GitHub', 'GitHub'),
@@ -161,47 +161,50 @@ class PortfolioCmsI18nSeeder extends Seeder
             [
                 'value' => [
                     'about_badge' => LocalizedContent::pack('Tentang Saya', 'About Me'),
-                    'skills_badge' => LocalizedContent::pack('Keahlian', 'Skills'),
+                    'skills_badge' => LocalizedContent::pack('Keahlian', 'Keahlian'),
                     'skills_title' => LocalizedContent::pack(
-                        'Tumpukan Teknologi yang Saya Gunakan untuk Membangun Produk Andal',
-                        'Technology Stack I Use to Ship Reliable Products'
+                        'Tumpukan teknologi yang saya gunakan untuk membangun produk andal',
+                        'Tumpukan teknologi yang saya gunakan untuk membangun produk andal'
                     ),
-                    'projects_badge' => LocalizedContent::pack('Proyek', 'Projects'),
+                    'projects_badge' => LocalizedContent::pack('Proyek', 'Proyek'),
                     'projects_title' => LocalizedContent::pack(
                         'Pilihan karya lintas produk dan sistem',
-                        'Selected work across products and systems'
+                        'Pilihan karya lintas produk dan sistem'
                     ),
-                    'featured_badge' => LocalizedContent::pack('Unggulan', 'Featured'),
-                    'featured_title' => LocalizedContent::pack('Proyek yang ditonjolkan', 'Highlighted projects'),
-                    'journal_badge' => LocalizedContent::pack('Jurnal', 'Journal'),
-                    'journal_title' => LocalizedContent::pack('Catatan dan artikel terbaru', 'Latest notes and articles'),
-                    'journey_badge' => LocalizedContent::pack('Perjalanan', 'Journey'),
-                    'journey_title' => LocalizedContent::pack('Pendidikan & Pengalaman', 'Education & Experience'),
-                    'education_badge' => LocalizedContent::pack('Pendidikan', 'Education'),
-                    'education_title' => LocalizedContent::pack('Riwayat Pendidikan', 'Education History'),
-                    'experience_badge' => LocalizedContent::pack('Pengalaman', 'Experience'),
+                    'featured_badge' => LocalizedContent::pack('Unggulan', 'Unggulan'),
+                    'featured_title' => LocalizedContent::pack('Proyek yang ditonjolkan', 'Proyek yang ditonjolkan'),
+                    'journal_badge' => LocalizedContent::pack('Jurnal', 'Jurnal'),
+                    'journal_title' => LocalizedContent::pack('Catatan dan artikel terbaru', 'Catatan dan artikel terbaru'),
+                    'journey_badge' => LocalizedContent::pack('Perjalanan', 'Perjalanan'),
+                    'journey_title' => LocalizedContent::pack('Pendidikan & Pengalaman', 'Pendidikan & Pengalaman'),
+                    'education_badge' => LocalizedContent::pack('Pendidikan', 'Pendidikan'),
+                    'education_title' => LocalizedContent::pack('Riwayat Pendidikan', 'Riwayat Pendidikan'),
+                    'experience_badge' => LocalizedContent::pack('Pengalaman', 'Pengalaman'),
                     'experience_title' => LocalizedContent::pack(
                         'Milestone dari bisnis ke engineering',
-                        'Milestones from business to engineering'
+                        'Milestone dari bisnis ke engineering'
                     ),
-                    'services_badge' => LocalizedContent::pack('Layanan', 'Services'),
-                    'services_title' => LocalizedContent::pack('Cara saya membantu bisnis Anda', 'How I can help your business'),
-                    'testimonials_badge' => LocalizedContent::pack('Testimoni', 'Testimonials'),
-                    'testimonials_title' => LocalizedContent::pack('Apa kata klien', 'What clients say'),
+                    'services_badge' => LocalizedContent::pack('Layanan', 'Layanan'),
+                    'services_title' => LocalizedContent::pack('Cara saya membantu bisnis Anda', 'Cara saya membantu bisnis Anda'),
+                    'service_results_badge' => LocalizedContent::pack('Hasil Service', 'Hasil Service'),
+                    'service_results_title' => LocalizedContent::pack('Dokumentasi Pengerjaan Service', 'Dokumentasi Pengerjaan Service'),
+                    'testimonials_badge' => LocalizedContent::pack('Testimoni', 'Testimoni'),
+                    'testimonials_title' => LocalizedContent::pack('Apa kata klien', 'Apa kata klien'),
                 ],
                 'type' => 'json',
             ]
         );
 
         $menus = [
-            ['label_id' => 'Beranda', 'label_en' => 'Home', 'href' => '#home', 'sort_order' => 1],
-            ['label_id' => 'Tentang', 'label_en' => 'About', 'href' => '#about', 'sort_order' => 2],
-            ['label_id' => 'Pendidikan', 'label_en' => 'Education', 'href' => '#education', 'sort_order' => 3],
-            ['label_id' => 'Keahlian', 'label_en' => 'Skills', 'href' => '#skills', 'sort_order' => 4],
-            ['label_id' => 'Proyek', 'label_en' => 'Projects', 'href' => '#projects', 'sort_order' => 5],
-            ['label_id' => 'Pengalaman', 'label_en' => 'Experience', 'href' => '#experience', 'sort_order' => 6],
-            ['label_id' => 'Jurnal', 'label_en' => 'Journal', 'href' => '/journal', 'sort_order' => 7],
-            ['label_id' => 'Kontak', 'label_en' => 'Contact', 'href' => '#contact', 'sort_order' => 8],
+            ['label_id' => 'Beranda', 'label_en' => 'Beranda', 'href' => '#home', 'sort_order' => 1],
+            ['label_id' => 'Tentang', 'label_en' => 'Tentang', 'href' => '#about', 'sort_order' => 2],
+            ['label_id' => 'Pendidikan', 'label_en' => 'Pendidikan', 'href' => '#education', 'sort_order' => 3],
+            ['label_id' => 'Keahlian', 'label_en' => 'Keahlian', 'href' => '#skills', 'sort_order' => 4],
+            ['label_id' => 'Proyek', 'label_en' => 'Proyek', 'href' => '#projects', 'sort_order' => 5],
+            ['label_id' => 'Hasil Service', 'label_en' => 'Hasil Service', 'href' => '#service-results', 'sort_order' => 6],
+            ['label_id' => 'Pengalaman', 'label_en' => 'Pengalaman', 'href' => '#experience', 'sort_order' => 7],
+            ['label_id' => 'Jurnal', 'label_en' => 'Jurnal', 'href' => '/journal', 'sort_order' => 8],
+            ['label_id' => 'Kontak', 'label_en' => 'Kontak', 'href' => '#contact', 'sort_order' => 9],
         ];
 
         foreach ($menus as $menu) {

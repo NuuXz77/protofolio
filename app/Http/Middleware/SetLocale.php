@@ -14,7 +14,7 @@ class SetLocale
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $supportedLocales = (array) config('app.supported_locales', ['id', 'en']);
+        $supportedLocales = (array) config('app.supported_locales', ['id']);
         $fallbackLocale = (string) config('app.fallback_locale', 'id');
         $routeLocale = trim((string) $request->route('locale', ''));
 

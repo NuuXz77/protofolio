@@ -126,9 +126,13 @@ class AboutManager extends Component
 
     public function save(): void
     {
-        $this->title = trim($this->titleId) !== '' ? trim($this->titleId) : trim($this->titleEn);
-        $this->description = trim($this->descriptionId) !== '' ? trim($this->descriptionId) : trim($this->descriptionEn);
-        $this->statsText = trim($this->statsTextId) !== '' ? trim($this->statsTextId) : trim($this->statsTextEn);
+        $this->titleEn = $this->titleId;
+        $this->descriptionEn = $this->descriptionId;
+        $this->statsTextEn = $this->statsTextId;
+
+        $this->title = trim($this->titleId);
+        $this->description = trim($this->descriptionId);
+        $this->statsText = trim($this->statsTextId);
 
         $this->validate([
             'titleId' => ['required', 'string', 'max:180'],

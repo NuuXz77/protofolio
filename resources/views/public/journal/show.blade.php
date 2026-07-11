@@ -33,7 +33,7 @@
     $brandLogoImage = isset($brandLogoImage) ? trim((string) $brandLogoImage) : null;
     $brandLogoIcon = trim((string) ($brandLogoIcon ?? 'sparkles'));
     $navItems = is_array($navItems ?? null) ? $navItems : [];
-    $ctaText = (string) ($ctaText ?? __('navigation.hire_me'));
+    $ctaText = (string) ($ctaText ?? 'Hubungi Saya');
     $ctaLink = (string) ($ctaLink ?? route('home').'#contact');
 
     $likedCommentLookup = [];

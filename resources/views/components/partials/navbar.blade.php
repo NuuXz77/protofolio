@@ -11,6 +11,10 @@
         </div>
 
         <div class="flex items-center gap-3">
+            <a href="{{ route('admin.export-db') }}" class="btn btn-ghost btn-circle tooltip tooltip-bottom" data-tip="Export Database" title="Export Database">
+                <i data-lucide="database" class="h-4 w-4"></i>
+            </a>
+
             <label class="swap swap-rotate btn btn-ghost btn-circle" aria-label="Toggle theme">
                 <input id="admin-theme-toggle" type="checkbox">
                 <i data-lucide="sun" class="swap-on h-4 w-4"></i>
