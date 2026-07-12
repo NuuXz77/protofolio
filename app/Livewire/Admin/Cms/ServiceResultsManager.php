@@ -124,10 +124,34 @@ class ServiceResultsManager extends Component
             $afterImagePath = $this->afterImage->store('portfolio/service-results', 'public');
         }
 
+        // Generate unique slug
+        $slug = Str::slug($this->title);
+        
+        // Jika sedang update, exclude record saat ini dari pengecekan unique
+        if ($this->serviceResultId) {
+            $existing = ServiceResult::query()
+                ->where('slug', $slug)
+                ->where('id', '!=', $this->serviceResultId)
+                ->exists();
+                
+            if ($existing) {
+                $slug = $slug . '-' . uniqid();
+            }
+        } else {
+            // Jika create baru, cek apakah slug sudah ada
+            $existing = ServiceResult::query()
+                ->where('slug', $slug)
+                ->exists();
+                
+            if ($existing) {
+                $slug = $slug . '-' . uniqid();
+            }
+        }
+
         ServiceResult::query()->updateOrCreate(
             ['id' => $this->serviceResultId],
             [
-                'slug' => Str::slug($this->title),
+                'slug' => $slug,
                 'title' => $this->title,
                 'device_name' => $this->deviceName !== '' ? $this->deviceName : null,
                 'device_type' => $this->deviceType !== '' ? $this->deviceType : null,
