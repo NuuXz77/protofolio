@@ -147,6 +147,48 @@
         '<p>Deskripsi tentang saya akan tampil di sini.</p>',
     );
     $aboutStats = $about['stats'] ?? [];
+    // Jika $aboutStats kosong, gunakan data default dari database atau hardcoded
+    if (empty($aboutStats) || !is_array($aboutStats)) {
+        // Coba ambil dari model atau gunakan default
+        $aboutStats = [
+            [
+                'value' => '5+',
+                'label' => 'Tahun Pengalaman',
+            ],
+            [
+                'value' => '50+',
+                'label' => 'Proyek Selesai',
+            ],
+            [
+                'value' => '30+',
+                'label' => 'Klien Puas',
+            ],
+        ];
+    }
+
+    // Pastikan setiap stat memiliki value dan label
+    $aboutStats = collect($aboutStats)
+        ->map(function ($stat) {
+            // Jika stat berupa string (misal dari database), konversi ke array
+            if (is_string($stat)) {
+                return [
+                    'value' => $stat,
+                    'label' => '',
+                ];
+            }
+
+            // Jika stat sudah array, pastikan ada key value dan label
+            return [
+                'value' => $stat['value'] ?? ($stat['stat_value'] ?? '-'),
+                'label' => $stat['label'] ?? ($stat['stat_label'] ?? ''),
+            ];
+        })
+        ->filter(function ($stat) {
+            // Filter stat yang tidak memiliki value
+            return !empty($stat['value']) && $stat['value'] !== '-';
+        })
+        ->values()
+        ->all();
 
     $landingSections = $landingSections ?? \App\Support\PortfolioContent::get('landing_sections', []);
     $aboutBadge = $localeText($landingSections['about_badge'] ?? null, 'Tentang Saya');
@@ -349,7 +391,7 @@
 
         <section id="about" class="px-4 py-14 sm:px-8 sm:py-20">
             <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr,1.2fr] lg:items-center">
-                <div class="min-w-0">
+                {{-- <div class="min-w-0">
                     <div data-aos="fade-up" data-aos-duration="800" class="min-w-0">
                         <div
                             class="portfolio-glass relative overflow-hidden rounded-4xl border border-white/10 p-4 shadow-2xl">
@@ -364,7 +406,7 @@
                             @endif
                         </div>
                     </div>
-                </div>
+                </div> --}}
 
                 <div data-aos="fade-up" data-aos-duration="800" data-aos-delay="90" class="min-w-0">
                     <p class="text-sm uppercase tracking-[0.24em] text-info">{{ $aboutBadge }}</p>
@@ -372,15 +414,29 @@
                     <div class="prose prose-invert mt-6 max-w-none text-base-content/75">{!! $aboutDescription !!}</div>
 
                     <div class="relative z-10 mt-8 grid gap-4 sm:grid-cols-3">
-                        @foreach ($aboutStats as $stat)
+                        @forelse ($aboutStats as $stat)
                             <article class="portfolio-glass rounded-2xl border border-white/10 p-4 text-center">
                                 <p class="text-2xl font-semibold text-base-content">{{ $stat['value'] ?? '-' }}</p>
                                 <p class="mt-1 text-sm text-base-content/70">{{ $stat['label'] ?? '' }}</p>
                             </article>
-                        @endforeach
+                        @empty
+                            <!-- Fallback jika tidak ada stats -->
+                            <article class="portfolio-glass rounded-2xl border border-white/10 p-4 text-center">
+                                <p class="text-2xl font-semibold text-base-content">5+</p>
+                                <p class="mt-1 text-sm text-base-content/70">Tahun Pengalaman</p>
+                            </article>
+                            <article class="portfolio-glass rounded-2xl border border-white/10 p-4 text-center">
+                                <p class="text-2xl font-semibold text-base-content">50+</p>
+                                <p class="mt-1 text-sm text-base-content/70">Proyek Selesai</p>
+                            </article>
+                            <article class="portfolio-glass rounded-2xl border border-white/10 p-4 text-center">
+                                <p class="text-2xl font-semibold text-base-content">30+</p>
+                                <p class="mt-1 text-sm text-base-content/70">Klien Puas</p>
+                            </article>
+                        @endforelse
                     </div>
 
-                    @if ($technologyLogosLoop->isNotEmpty())
+                    {{-- @if ($technologyLogosLoop->isNotEmpty())
                         <div
                             class="relative z-0 mx-auto mt-8 w-full min-w-0 max-w-full space-y-3 px-1 text-center sm:max-w-2xl sm:px-0">
                             <p class="text-xs uppercase tracking-[0.2em] text-base-content/55">Technologies I use</p>
@@ -411,82 +467,74 @@
                                 </div>
                             </div>
                         </div>
-                    @endif
+                    @endif --}}
                 </div>
             </div>
         </section>
 
-        <section id="skills" class="px-4 py-14 sm:px-8 sm:py-20">
-            <div class="mx-auto max-w-7xl">
-                <div class="mb-10 text-center" data-aos="fade-up" data-aos-duration="800">
-                    <p class="text-sm uppercase tracking-[0.24em] text-info">{{ $skillsBadge }}</p>
-                    <h2 class="mt-3 text-3xl font-semibold text-base-content sm:text-4xl">{{ $skillsTitle }}</h2>
+        <section id="skills" class="px-4 py-12 sm:px-8 sm:py-16">
+            <div class="mx-auto max-w-6xl">
+                <div class="mb-8 text-center" data-aos="fade-up" data-aos-duration="600">
+                    <p class="text-xs uppercase tracking-[0.2em] text-info">{{ $skillsBadge }}</p>
+                    <h2 class="mt-2 text-2xl font-semibold text-base-content sm:text-3xl">{{ $skillsTitle }}</h2>
                 </div>
 
-                <div class="grid gap-6 md:grid-cols-2 lg:gap-8">
+                <div class="grid gap-4 sm:grid-cols-2 lg:gap-5">
                     @foreach ($skillsByCategory as $category => $groupSkills)
-                        <article data-aos="fade-up" data-aos-duration="800"
-                            class="skill-category-card group isolate overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 shadow-lg backdrop-blur-lg transition-all duration-500 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:border-white/20 hover:bg-white/10 hover:shadow-2xl sm:p-7">
-                            <span aria-hidden="true" class="skill-card-spotlight"></span>
-                            <div class="mb-6 flex items-center gap-3">
-                                <span
-                                    class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-info/35 bg-info/15 text-info">
-                                    <i data-lucide="{{ $resolveCategoryIcon((string) $category) }}"
-                                        class="h-5 w-5"></i>
-                                </span>
-                                <div>
-                                    <p class="text-xs uppercase tracking-[0.16em] text-base-content/50">Category</p>
-                                    <h3 class="text-xl font-semibold text-base-content">{{ $category }}</h3>
-                                </div>
+                        <article data-aos="fade-up" data-aos-duration="600"
+                            class="group relative rounded-xl border border-white/10 bg-white/5 p-4 transition-all duration-500 hover:-translate-y-1 hover:border-info/20 hover:bg-white/10 hover:shadow-[0_8px_30px_rgba(56,189,248,0.08)] sm:p-5">
+
+                            <!-- Subtle glow overlay -->
+                            <div class="absolute inset-0 rounded-xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                                style="background: radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.03), transparent 60%);">
                             </div>
 
-                            <div class="space-y-4">
-                                @foreach ($groupSkills as $skill)
-                                    @php
-                                        $skillLevel = max(0, min(100, (int) $skill->level));
-                                        $skillIcon = trim((string) ($skill->icon ?? ''));
-                                        $skillIconParts = str_starts_with($skillIcon, 'si:')
-                                            ? explode(':', $skillIcon, 3)
-                                            : [];
-                                        $skillBrandSlug = $skillIconParts[1] ?? '';
-                                        $skillBrandColor = strtoupper($skillIconParts[2] ?? '000000');
-                                    @endphp
-                                    <div class="skill-item rounded-xl border border-white/10 bg-base-100/35 px-4 py-3 transition duration-300 hover:translate-x-1 hover:border-info/35 hover:bg-base-100/55"
-                                        title="{{ $skill->name }} - {{ $skillLevel }}%">
-                                        <div class="flex items-center justify-between gap-3">
-                                            <div class="flex min-w-0 items-center gap-3">
-                                                @if ($skillIcon !== '')
-                                                    <span
-                                                        class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-info/30 bg-info/12 text-info">
-                                                        @if ($skillBrandSlug !== '')
-                                                            <img src="{{ $simpleIconsCdn }}/{{ $skillBrandSlug }}/{{ $skillBrandColor }}"
-                                                                alt="{{ $skillBrandSlug }}" class="h-3.5 w-3.5"
-                                                                loading="lazy">
-                                                        @else
-                                                            <i data-lucide="{{ $skillIcon }}"
-                                                                class="h-3.5 w-3.5"></i>
-                                                        @endif
-                                                    </span>
-                                                @else
-                                                    <span
-                                                        class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-base-content/70">
-                                                        <i data-lucide="code-2" class="h-3.5 w-3.5"></i>
-                                                    </span>
-                                                @endif
-                                                <span
-                                                    class="truncate text-sm font-medium text-base-content/85 sm:text-[0.95rem]">{{ $skill->name }}</span>
-                                            </div>
-                                            <span class="text-sm font-semibold text-info">{{ $skillLevel }}%</span>
-                                        </div>
+                            <!-- Bottom glow line -->
+                            <div
+                                class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-gradient-to-r from-transparent via-info/40 to-transparent transition-all duration-500 group-hover:w-3/4">
+                            </div>
 
-                                        <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-base-300/45">
-                                            <span
-                                                class="skill-progress-fill block h-full rounded-full bg-linear-to-r from-sky-400 via-cyan-300 to-blue-500 shadow-[0_0_12px_rgba(56,189,248,0.58)] transition-[width] duration-1000 ease-out"
-                                                data-skill-progress data-skill-level="{{ $skillLevel }}"
-                                                style="width: 0%"></span>
-                                        </div>
-                                    </div>
-                                @endforeach
+                            <div class="relative z-10">
+                                <div class="mb-3 flex items-center gap-2.5">
+                                    <span
+                                        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-info/30 bg-info/10 text-info transition-all duration-300 group-hover:border-info/50 group-hover:bg-info/15 group-hover:shadow-[0_0_20px_rgba(56,189,248,0.15)]">
+                                        <i data-lucide="{{ $resolveCategoryIcon((string) $category) }}"
+                                            class="h-4 w-4"></i>
+                                    </span>
+                                    <h3 class="text-sm font-semibold text-base-content">{{ $category }}</h3>
+                                    <span class="ml-auto text-xs text-base-content/40">{{ count($groupSkills) }}
+                                        skills</span>
+                                </div>
+
+                                <div class="flex flex-wrap gap-1.5">
+                                    @foreach ($groupSkills as $skill)
+                                        @php
+                                            $skillIcon = trim((string) ($skill->icon ?? ''));
+                                            $skillIconParts = str_starts_with($skillIcon, 'si:')
+                                                ? explode(':', $skillIcon, 3)
+                                                : [];
+                                            $skillBrandSlug = $skillIconParts[1] ?? '';
+                                            $skillBrandColor = strtoupper($skillIconParts[2] ?? '000000');
+                                        @endphp
+
+                                        <span
+                                            class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-base-content/70 transition-all duration-300 hover:border-info/30 hover:bg-info/5 hover:text-base-content hover:shadow-[0_0_25px_rgba(56,189,248,0.12)]">
+                                            @if ($skillIcon !== '' && $skillBrandSlug !== '')
+                                                <img src="{{ $simpleIconsCdn }}/{{ $skillBrandSlug }}/{{ $skillBrandColor }}"
+                                                    alt="{{ $skillBrandSlug }}"
+                                                    class="h-3 w-3 transition-transform duration-300 group-hover:scale-110"
+                                                    loading="lazy">
+                                            @elseif ($skillIcon !== '')
+                                                <i data-lucide="{{ $skillIcon }}"
+                                                    class="h-3 w-3 transition-transform duration-300 group-hover:scale-110"></i>
+                                            @else
+                                                <i data-lucide="code-2"
+                                                    class="h-3 w-3 transition-transform duration-300 group-hover:scale-110"></i>
+                                            @endif
+                                            {{ $skill->name }}
+                                        </span>
+                                    @endforeach
+                                </div>
                             </div>
                         </article>
                     @endforeach
@@ -494,7 +542,7 @@
             </div>
         </section>
 
-        
+
         <section id="services" class="px-4 py-14 sm:px-8 sm:py-20">
             <div class="mx-auto max-w-7xl">
                 <div class="mb-10 text-center" data-aos="fade-up" data-aos-duration="800">
@@ -587,7 +635,8 @@
                 </div>
 
                 <div class="mt-10 text-center" data-aos="fade-up" data-aos-duration="800">
-                    <a href="{{ route('service-results.index') }}" wire:navigate class="btn btn-outline rounded-xl">Lihat Semua Hasil Service</a>
+                    <a href="{{ route('service-results.index') }}" wire:navigate
+                        class="btn btn-outline rounded-xl">Lihat Semua Hasil Service</a>
                 </div>
             </div>
         </section>
@@ -661,10 +710,14 @@
                         </article>
                     @endforelse
                 </div>
+                <div class="mt-10 text-center" data-aos="fade-up" data-aos-duration="800">
+                    <a href="{{ route('projects.index') }}" wire:navigate class="btn btn-outline rounded-xl">Lihat
+                        Semua Proyek</a>
+                </div>
             </div>
         </section>
 
-        <section class="px-4 py-14 sm:px-8 sm:py-20">
+        {{-- <section class="px-4 py-14 sm:px-8 sm:py-20">
             <div class="mx-auto max-w-7xl" data-aos="fade-up" data-aos-duration="800">
                 <div class="mb-8 text-center">
                     <p class="text-sm uppercase tracking-[0.24em] text-info">{{ $featuredBadge }}</p>
@@ -746,7 +799,7 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </section> --}}
 
         <section class="px-4 py-14 sm:px-8 sm:py-20">
             <div class="mx-auto max-w-7xl">
@@ -927,8 +980,7 @@
                     </h2>
                 </div>
 
-                <div
-                    >
+                <div>
                     <div class="swiper testimonial-swiper overflow-hidden rounded-3xl">
                         <div class="swiper-wrapper">
                             @forelse ($testimonials as $testimonial)
@@ -980,6 +1032,7 @@
                                 </article>
                             @endforelse
                         </div>
+
                     </div>
 
                     <div class="mt-4 flex items-center justify-center gap-3">
@@ -994,6 +1047,10 @@
                             aria-label="Next testimonial">
                             <i data-lucide="chevron-right" class="h-4 w-4"></i>
                         </button>
+                    </div>
+                    <div class="mt-10 text-center" data-aos="fade-up" data-aos-duration="800">
+                        <a href="{{ route('testimonials.index') }}" wire:navigate
+                            class="btn btn-outline rounded-xl">Lihat Semua Testimoni</a>
                     </div>
                 </div>
             </div>

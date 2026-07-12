@@ -17,6 +17,7 @@
         ['route' => 'admin.journal.index', 'active' => ['admin.journal.index', 'admin.journal.create', 'admin.journal.edit'], 'label' => 'Journal / Articles', 'icon' => 'notebook-tabs'],
         ['route' => 'admin.journal.categories', 'active' => ['admin.journal.categories'], 'label' => 'Journal Categories', 'icon' => 'folder-tree'],
         ['route' => 'admin.settings', 'active' => ['admin.settings'], 'label' => 'Settings', 'icon' => 'settings'],
+        ['route' => 'admin.akun', 'active' => ['admin.akun'], 'label' => 'Akun Management', 'icon' => 'users'],
     ];
 @endphp
 

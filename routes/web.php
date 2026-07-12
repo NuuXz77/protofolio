@@ -41,6 +41,8 @@ Route::get('/hasil-service/{slug}', PublicServiceResultShow::class)->name('servi
 Route::get('/journal', PublicJournalIndex::class)->name('journal.index');
 Route::get('/journal/{slug}', PublicJournalShow::class)->name('journal.show');
 Route::post('/contact-message', [ContactMessageController::class, 'store'])->name('contact.store');
+Route::get('/testimonials', \App\Livewire\Public\Testimonials\Index::class)->name('testimonials.index');
+Route::get('/testimonials/create', \App\Livewire\Public\Testimonials\Create::class)->name('testimonials.create');
 
 Route::middleware('guest')->group(function () {
 	Route::redirect('/login', '/admin/login')->name('login');
@@ -79,4 +81,5 @@ Route::middleware(['auth', 'admin'])
 		Route::get('/journal/categories', CategoriesManager::class)->name('journal.categories');
 		Route::get('/settings', SettingsManager::class)->name('settings');
 		Route::get('/export-db', [DatabaseExportController::class, 'export'])->name('export-db');
+		Route::get('/akun', \App\Livewire\Admin\Cms\AkunManager::class)->name('akun');
 	});
