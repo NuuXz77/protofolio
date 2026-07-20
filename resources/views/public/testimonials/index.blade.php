@@ -107,68 +107,72 @@
 
             <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @forelse ($testimonials as $testimonial)
-                    <article
-                        class="skill-category-card group relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-info/20">
-                        <span aria-hidden="true" class="skill-card-spotlight"></span>
+                    <a href="{{ route('testimonials.show', $testimonial) }}" wire:navigate
+                        class="block h-full transition-all duration-300 hover:-translate-y-2 hover:shadow-info/20 focus:outline-none focus:ring-2 focus:ring-info focus:ring-offset-2 focus:ring-offset-base-100 rounded-3xl">
+                        <article
+                            class="skill-category-card group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-lg">
+                            <span aria-hidden="true" class="skill-card-spotlight"></span>
 
-                        <!-- Rating Stars -->
-                        @if ($testimonial->rating ?? false)
-                            <div class="absolute right-4 top-4 flex gap-0.5">
-                                @for ($i = 1; $i <= 5; $i++)
-                                    <span
-                                        class="text-xs {{ $i <= $testimonial->rating ? 'text-yellow-400' : 'text-base-content/20' }}">
-                                        ★
-                                    </span>
-                                @endfor
-                            </div>
-                        @endif
-
-                        <!-- Avatar / Initials -->
-                        <div class="flex items-center gap-4">
-                            @if ($testimonial->avatar_path)
-                                <img src="{{ $resolveAsset($testimonial->avatar_path) }}" alt="{{ $testimonial->name }}"
-                                    class="h-14 w-14 rounded-full object-cover border-2 border-info/20"
-                                    loading="lazy" />
-                            @else
-                                <div
-                                    class="flex h-14 w-14 items-center justify-center rounded-full {{ $getAvatarColor($testimonial->name) }} text-lg font-bold text-white shadow-lg">
-                                    {{ $getInitials($testimonial->name) }}
+                            <!-- Rating Stars -->
+                            @if ($testimonial->rating ?? false)
+                                <div class="absolute right-4 top-4 flex gap-0.5">
+                                    @for ($i = 1; $i <= 5; $i++)
+                                        <span
+                                            class="text-xs {{ $i <= $testimonial->rating ? 'text-yellow-400' : 'text-base-content/20' }}">
+                                            ★
+                                        </span>
+                                    @endfor
                                 </div>
                             @endif
 
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-base font-semibold text-base-content truncate">{{ $testimonial->name }}
-                                </h3>
-                                @if ($testimonial->role)
-                                    <p class="text-xs text-base-content/50 truncate">{{ $testimonial->role }}</p>
+                            <!-- Avatar / Initials -->
+                            <div class="flex items-center gap-4">
+                                @if ($testimonial->avatar_path)
+                                    <img src="{{ $resolveAsset($testimonial->avatar_path) }}"
+                                        alt="{{ $testimonial->name }}"
+                                        class="h-14 w-14 rounded-full object-cover border-2 border-info/20"
+                                        loading="lazy" />
+                                @else
+                                    <div
+                                        class="flex h-14 w-14 items-center justify-center rounded-full {{ $getAvatarColor($testimonial->name) }} text-lg font-bold text-white shadow-lg">
+                                        {{ $getInitials($testimonial->name) }}
+                                    </div>
+                                @endif
+
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="text-base font-semibold text-base-content truncate">
+                                        {{ $testimonial->name }}</h3>
+                                    @if ($testimonial->role)
+                                        <p class="text-xs text-base-content/50 truncate">{{ $testimonial->role }}</p>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <!-- Pesan dengan flex-1 agar mengambil sisa ruang -->
+                            <div class="mt-4 relative flex-1">
+                                <svg class="absolute -top-1 -left-1 h-6 w-6 text-info/20" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                                </svg>
+                                <p class="pl-6 text-sm leading-relaxed text-base-content/80 line-clamp-4">
+                                    "{{ $testimonial->message }}"
+                                </p>
+                            </div>
+
+                            <!-- Footer -->
+                            <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
+                                <span class="text-xs text-base-content/40">
+                                    {{ $testimonial->created_at?->format('d M Y') ?? '' }}
+                                </span>
+                                @if ($testimonial->project_name ?? false)
+                                    <span class="text-[10px] uppercase tracking-wider text-info/60">
+                                        {{ $testimonial->project_name }}
+                                    </span>
                                 @endif
                             </div>
-                        </div>
-
-                        <!-- Message -->
-                        <div class="mt-4 relative">
-                            <svg class="absolute -top-1 -left-1 h-6 w-6 text-info/20" fill="currentColor"
-                                viewBox="0 0 24 24">
-                                <path
-                                    d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                            </svg>
-                            <p class="pl-6 text-sm leading-relaxed text-base-content/80 line-clamp-4">
-                                "{{ $testimonial->message }}"
-                            </p>
-                        </div>
-
-                        <!-- Footer -->
-                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
-                            <span class="text-xs text-base-content/40">
-                                {{ $testimonial->created_at?->format('d M Y') ?? '' }}
-                            </span>
-                            @if ($testimonial->project_name ?? false)
-                                <span class="text-[10px] uppercase tracking-wider text-info/60">
-                                    {{ $testimonial->project_name }}
-                                </span>
-                            @endif
-                        </div>
-                    </article>
+                        </article>
+                    </a>
                 @empty
                     <article
                         class="col-span-full rounded-2xl border border-dashed border-white/20 bg-base-100/40 p-10 text-center">

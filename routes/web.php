@@ -43,6 +43,7 @@ Route::get('/journal/{slug}', PublicJournalShow::class)->name('journal.show');
 Route::post('/contact-message', [ContactMessageController::class, 'store'])->name('contact.store');
 Route::get('/testimonials', \App\Livewire\Public\Testimonials\Index::class)->name('testimonials.index');
 Route::get('/testimonials/create', \App\Livewire\Public\Testimonials\Create::class)->name('testimonials.create');
+Route::get('/testimonials/{testimonial}', \App\Livewire\Public\Testimonials\Detail::class)->name('testimonials.show');
 
 Route::middleware('guest')->group(function () {
 	Route::redirect('/login', '/admin/login')->name('login');
